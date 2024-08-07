@@ -1,0 +1,31 @@
+<qbean name="rcmapper" logger="Q2" realm="rc-mapping" class="id.co.pandz.rest_jposs.qBean.QRcMapper">
+    <response-code source-rc="00" target-rc="00" status="success" description="Transaction Success" />
+    <response-code source-rc="04" target-rc="04" status="failed" description="Salah PIN ATM" />
+    <response-code source-rc="09" target-rc="09" status="failed" description="Kartu Tidak Ditemukan" />
+    <response-code source-rc="10" target-rc="10" status="failed" description="General Error from HSM" />
+    <response-code source-rc="12" target-rc="12" status="failed" description="Invalid Account" />
+    <response-code source-rc="20" target-rc="20" status="failed" description="Sukses Aktivasi tapi gagal generate PIN dan gagal regis debit" />
+    <response-code source-rc="21" target-rc="21" status="failed" description="Sukses Aktivasi dan Generate PIN tapi gagal regis debit" />
+    <response-code source-rc="38" target-rc="38" status="failed" description="Duplicate Transaction" />
+    <response-code source-rc="54" target-rc="54" status="failed" description="Validasi CVV Tidak Sesuai" />
+    <response-code source-rc="68" target-rc="68" status="failed" description="Processor Down" />
+    <response-code source-rc="86" target-rc="86" status="failed" description="No Routing" />
+    <response-code source-rc="90" target-rc="90" status="failed" description="Sukses aktivasi, generate PIN, registrasi debit online" />
+    <response-code source-rc="99" target-rc="99" status="failed" description="General Error from API" />
+    <response-code source-rc="BI" target-rc="BI" status="failed" description="Status Kartu Belum Terblokir" />
+    <response-code source-rc="CD" target-rc="CD" status="failed" description="Salah Kode Blokir" />
+    <response-code source-rc="GP" target-rc="GP" status="failed" description="Proses Generate PIN Gagal" />
+    <response-code source-rc="HP" target-rc="HP" status="failed" description="Invalid Phone Number" />
+    <response-code source-rc="IC" target-rc="IC" status="failed" description="Kartu Belum Aktif" />
+    <response-code source-rc="KA" target-rc="KA" status="failed" description="Kartu Sudah Aktif" />
+    <response-code source-rc="KD" target-rc="KD" status="failed" description="Kartu Sudah Di Delete" />
+    <response-code source-rc="KI" target-rc="KI" status="failed" description="Kartu Tidak Sesuai" />
+    <response-code source-rc="KL" target-rc="KL" status="failed" description="Kartu Belum Terlinking" />
+    <response-code source-rc="KS" target-rc="KS" status="failed" description="Kartu Sudah Diblokir" />
+    <response-code source-rc="P5" target-rc="P5" status="failed" description="PIN Sudah Tergenerate" />
+    <response-code source-rc="RI" target-rc="RI" status="failed" description="Rekening Tidak Aktif" />
+    <response-code source-rc="TT" target-rc="TT" status="failed" description="Rekening Tidak Ditemukan" />
+    <response-code source-rc="YY" target-rc="YY" status="failed" description="Sukses aktivasi dan Generate PIN tapi gagal regist" />
+    <response-code source-rc="ZZ" target-rc="ZZ" status="failed" description="General Error from API" />
+    <response-code source-rc="WA" target-rc="WA" status="failed" description="Tidak Terdaftar Debit" />
+</qbean>

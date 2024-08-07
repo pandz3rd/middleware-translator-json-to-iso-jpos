@@ -1,0 +1,10 @@
+<txnmgr name="transactionManager" logger="Q2" class="org.jpos.transaction.TransactionManager">
+
+    <property name="space" value="TransactionSpace" />
+    <property name="queue" value="TransactionQueue" />
+    <property name="sessions" value="1" />
+    <property name="max-sessions" value="10" />
+    <property name="debug" value="false" />
+
+    <participant class="org.jpos.transaction.participant.SendResponse" logger="Q2" />
+</txnmgr>

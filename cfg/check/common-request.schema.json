@@ -1,0 +1,53 @@
+{
+  "id": "https://ist.id/schemas#common",
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Common JSON-Request Schema",
+  "type": "object",
+  "properties": {
+    "systemTraceAuditNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 999999
+    },
+    "terminalId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16
+    },
+    "identificationCode": {
+      "type": "string"
+    },
+    "terminalOwner": {
+      "type": "string"
+    },
+    "terminalCity": {
+      "type": "string"
+    },
+    "terminalState": {
+      "type": "string"
+    },
+    "terminalCountry": {
+      "type": "string"
+    },
+    "retrievalReferenceNumber": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12
+    },
+    "localDateTime": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "systemTraceAuditNumber",
+    "terminalId",
+    "identificationCode",
+    "terminalOwner",
+    "terminalCity",
+    "terminalState",
+    "terminalCountry",
+    "retrievalReferenceNumber",
+    "localDateTime"
+  ]
+}

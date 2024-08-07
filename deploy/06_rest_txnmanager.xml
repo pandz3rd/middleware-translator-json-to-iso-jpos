@@ -1,0 +1,47 @@
+<txnmgr name="iso.default" class="org.jpos.transaction.TransactionManager" logger="Q2">
+    <property name="queue" value="ISO.TXNMGR" />
+    <property name="sessions" value="10" />
+    <property name="max-sessions" value="512" />
+    <property name="debug" value="false" />
+
+    <participant class="id.co.pandz.rest_jposs.Router">
+        <route path="/v1/check" method="POST" name="Check"/>
+        <route path="/v1/actuator/health" method="GET" name="HealthCheck"/>
+    </participant>
+
+    <group name="Check">
+        <participant class="org.jpos.qrest.ExtractJSONRequest" />
+        <participant class="id.co.pandz.rest_jposs.participant.JsonRequestValidator">
+            <property name="code" value="check" />
+            <property name="messageConfigurator" value="msgconfig" />
+        </participant>
+        <participant class="id.co.pandz.rest_jposs.participant.ISOMsgBuilder">
+            <property name="code" value="URL_SEGMENT{last}" />
+            <property name="messageConfigurator" value="msgconfig" />
+        </participant>
+        <participant class="id.co.pandz.rest_jposs.participant.SendIsoRequest">
+            <property name="muxName" value="iso.server"></property>
+            <property name="timeout" value="60000"></property>
+            <property name="rcMapper" value="rcmapper"></property>
+        </participant>
+        <participant class="id.co.pandz.rest_jposs.participant.JsonResponseBuilder">
+            <property name="code" value="URL_SEGMENT{last}" />
+            <property name="messageConfigurator" value="msgconfig" />
+            <property name="rcMapper" value="rcmapper"></property>
+        </participant>
+    </group>
+
+    <group name="HealthCheck">
+        <participant class="id.co.pandz.rest_jposs.participant.JsonResponseBuilder">
+            <property name="code" value="healthcheck" />
+            <property name="messageConfigurator" value="msgconfig" />
+            <property name="rcMapper" value="rcmapper"></property>
+        </participant>
+    </group>
+
+    <participant class="org.jpos.qrest.SendResponse" logger="Q2">
+        <property name="content-type" value="application/json"></property>
+    </participant>
+
+    <participant class="id.co.pandz.rest_jposs.participant.LogPrinterParticipant" logger="Q2" />
+</txnmgr>

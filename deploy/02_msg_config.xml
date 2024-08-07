@@ -1,0 +1,20 @@
+<qbean name="msgconfig" logger="Q2" realm="msg-config" class="id.co.pandz.rest_jposs.qBean.QMessageConfigurator">
+
+    <libraries name="base">
+        <library name="base" template="cfg/check/base-isomsg.xml.ftl" />
+        <library name="common-utils" template="cfg/common-utils.ftl" />
+    </libraries>
+
+    <messages name="general">
+        <message code="check"
+                 request-schema="cfg/check/check-request.schema.json"
+                 iso-request="cfg/check/check.xml.ftl"
+                 response-json="cfg/check/check-response.json.ftl" />
+    </messages>
+
+    <messages name="health">
+        <message code="healthcheck"
+                 iso-request="cfg/general/base-isomsg.xml.ftl"
+                 response-json="cfg/health/response.json.ftl" />
+    </messages>
+</qbean>

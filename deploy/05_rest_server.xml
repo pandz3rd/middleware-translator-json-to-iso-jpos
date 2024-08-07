@@ -1,0 +1,12 @@
+<qrest name="restserver" class='id.co.pandz.rest_jposs.RestServer' logger='Q2'>
+    <property name='port' value='8080' />
+    <property name='queue' value='ISO.TXNMGR' />
+    <property name="TLS" value="false" />
+    <property name="server-auth" value="false" />
+    <property name="client-auth" value="false" />
+
+    <property name="logLevel" value="debug" />
+
+    <route path="/v1/actuator/health" method="GET" queue="ISO.TXNMGR" />
+    <route path="/v1/check" method="POST" queue="ISO.TXNMGR" />
+</qrest>

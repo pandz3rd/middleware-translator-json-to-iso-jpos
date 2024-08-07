@@ -1,0 +1,6 @@
+<mux name="iso.server" class="org.jpos.q2.iso.QMUX" logger="Q2">
+    <in>iso-client-receive</in>
+    <out>iso-client-send</out>
+    <unhandled>iso-client-unhandled</unhandled>
+    <ready>iso-channel.ready</ready>
+</mux>

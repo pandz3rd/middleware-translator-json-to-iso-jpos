@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "id": "/check",
+  "title": "Get test Request Base Schema",
+  "type": "object",
+  "allOf": [{ "$ref": "file:cfg/check/common-request.schema.json" }],
+  "properties": {
+    "accountNumber": {
+      "type": "string"
+    },
+    "transactionId": {
+      "type": "string"
+    },
+    "accountType": {
+      "type": "integer",
+      "enum": [10, 20]
+    }
+  },
+  "required": [
+    "accountNumber",
+    "transactionId",
+    "accountType"
+  ]
+}

@@ -1,0 +1,14 @@
+<server class="org.jpos.q2.iso.QServer" logger="Q2" name="server-simulator">
+    <attr name="port" type="java.lang.Integer">20801</attr>
+    <attr name="maxSessions" type="java.lang.Integer">500</attr>
+    <channel class="org.jpos.iso.channel.ASCIIChannel" packager="org.jpos.iso.packager.GenericPackager"
+             logger="Q2" name="server-channel">
+        <property name="packager-config" value="cfg/iso87ascii.xml" />
+    </channel>
+    <request-listener class="id.co.pandz.rest_jposs.RequestListener" logger="Q2">
+        <property name="space" value="TransactionSpace"/>
+        <property name="queue" value="TransactionQueue"/>
+        <property name="timeout" value="30000"/>
+    </request-listener>
+</server>
+

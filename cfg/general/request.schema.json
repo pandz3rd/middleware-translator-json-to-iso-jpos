@@ -1,0 +1,10 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Fundtransfer Request Base Schema",
+  "type": "object",
+  "allOf": [{ "$ref": "file:cfg/check/common-request.schema.json" }],
+  "properties": {
+  },
+  "required": [
+  ]
+}

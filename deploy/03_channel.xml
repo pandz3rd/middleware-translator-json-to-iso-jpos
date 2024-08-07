@@ -1,0 +1,13 @@
+<channel-adaptor name='iso-channel' class="org.jpos.q2.iso.ChannelAdaptor" logger="Q2">
+
+    <channel class="org.jpos.iso.channel.ASCIIChannel" packager="org.jpos.iso.packager.GenericPackager" logger="Q2">
+        <property name="packager-config" value="cfg/iso87ascii.xml" />
+        <property name="host" value="127.0.0.1" />
+        <property name="port" value="10001" />
+        <property name="connect-timeout" value="5000" />
+    </channel>
+
+    <in>iso-client-send</in>
+    <out>iso-client-receive</out>
+    <reconnect-delay>10000</reconnect-delay>
+</channel-adaptor>
