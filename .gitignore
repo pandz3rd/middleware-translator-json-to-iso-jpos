@@ -15,6 +15,7 @@ target/
 
 ### IntelliJ IDEA ###
 .idea
+.mvn
 *.iws
 *.iml
 *.ipr
@@ -34,5 +35,10 @@ build/
 
 ### Log ###
 log/
-log/**/
 
+### File trx itm ###
+datatrx/**
+!datatrx/.gitkeep
+
+mvnw
+mvnw.cmd
