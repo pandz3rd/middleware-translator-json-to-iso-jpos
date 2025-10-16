@@ -8,9 +8,12 @@ Demo Spring Boot Translator Service Json to ISO8583 with Jpos.
 - Jpos 2.1.7
 
 ## Testing
-/Check
+### /Check
+
 Method: POST
+
 URL: http://localhost:8080/v1/check
+
 Req body:
 ```json
 {
@@ -50,14 +53,16 @@ Response:
 }
 ```
 
-/health
+
+### /health
+
 Method: GET
+
 URL: http://localhost:8080/v1/actuator/health
+
 Response:
 ```json
 {
     "status": "UP"
 }
 ```
-
-Note: im running my Kafka on port 9094
